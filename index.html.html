@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sanjay Kumar Mohanty — VIT Vellore</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0f1e3c;
+      --navy-mid:    #1a2f56;
+      --navy-soft:   #243a66;
+      --gold:        #c9a84c;
+      --gold-light:  #e8c97a;
+      --gold-pale:   #fdf5e0;
+      --cream:       #faf8f3;
+      --cream-mid:   #f2ede2;
+      --text-navy:   #9badc8;
+      --text-body:   #3a4a6b;
+      --border-gold: rgba(201,168,76,0.25);
+      --border-navy: rgba(15,30,60,0.12);
+      --shadow:      0 2px 20px rgba(15,30,60,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 56px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px; color: var(--gold-light);
+      letter-spacing: 0.03em; cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 0; list-style: none; position: relative; }
+    .nav-item { position: relative; }
+    .nav-links a, .nav-drop-btn {
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-navy); text-decoration: none;
+      padding: 0 1rem; height: 56px; display: flex; align-items: center;
+      background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-drop-btn:hover { color: var(--gold-light); }
+    .nav-links a.active { color: var(--gold-light); }
+    .dropdown {
+      display: none; position: absolute; top: 56px; left: 0;
+      background: var(--navy-mid); min-width: 220px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-top: 2px solid var(--gold);
+      z-index: 300;
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: 10px 1.25rem; height: auto;
+      font-size: 11px; color: var(--text-navy);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .dropdown a:hover { color: var(--gold-light); background: rgba(201,168,76,0.08); }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 4.5rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 2.5rem; align-items: start;
+    }
+    .eyebrow {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 400;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 52px; line-height: 1.05;
+      color: #fff; margin-bottom: 0.6rem;
+    }
+    .hero-name em { font-style: italic; color: var(--gold-light); }
+    .hero-title {
+      font-size: 14px; color: var(--text-navy);
+      line-height: 1.7; margin-bottom: 1.75rem; font-weight: 300;
+    }
+    .contact-row { display: flex; flex-direction: column; gap: 8px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--text-navy);
+    }
+    .contact-item a {
+      color: #e8dfc8; text-decoration: none;
+      border-bottom: 0.5px solid rgba(232,201,122,0.35);
+      transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--gold-light); }
+    .badge-cluster { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; padding-top: 4px; }
+    .badge {
+      padding: 5px 14px; border-radius: 3px;
+      font-size: 11px; font-weight: 500; white-space: nowrap; letter-spacing: 0.03em;
+    }
+    .b-gold    { background: var(--gold-pale); color: #7a5a10; border: 1px solid rgba(201,168,76,0.35); }
+    .b-outline { background: transparent; color: var(--gold-light); border: 1px solid rgba(201,168,76,0.35); }
+
+    /* ── PAGE HERO (inner pages) ── */
+    .page-hero {
+      background: var(--navy); padding: 3rem 2.5rem 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .page-hero-inner { max-width: 900px; margin: 0 auto; }
+    .page-hero h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px; color: #fff; margin-bottom: 0.4rem;
+    }
+    .page-hero h2 em { font-style: italic; color: var(--gold-light); }
+    .page-hero p { font-size: 13px; color: var(--text-navy); font-weight: 300; }
+
+    /* ── MAIN ── */
+    main { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+
+    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border-navy); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border-gold), transparent);
+    }
+
+    /* ── RESEARCH CARDS ── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .card {
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1rem 1.1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--border-gold); box-shadow: var(--shadow); }
+    .card-icon {
+      width: 30px; height: 30px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .card-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+    .card-desc  { font-size: 11px; color: #6b7a99; line-height: 1.55; font-weight: 300; }
+
+    /* ── TWO-COL ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+    /* ── TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item {
+      display: grid; grid-template-columns: 96px 1fr;
+      gap: 1rem; padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-navy);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-year { font-size: 10px; color: #9badc8; font-weight: 400; padding-top: 2px; line-height: 1.5; }
+    .tl-role  { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .tl-org   { font-size: 11px; color: #6b7a99; font-weight: 300; line-height: 1.4; }
+
+    /* ── QUAL GRID ── */
+    .qual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qual-item {
+      background: var(--cream-mid); border: 1px solid var(--border-navy);
+      border-radius: 6px; padding: 10px 12px;
+    }
+    .qual-item.full { grid-column: 1/-1; }
+    .qual-name   { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+    .qual-detail { font-size: 11px; color: #6b7a99; font-weight: 300; }
+
+    /* ── GRANTS ── */
+    .grant-list { display: flex; flex-direction: column; gap: 14px; }
+    .grant-card {
+      background: #fff; border: 1px solid var(--border-navy);
+      border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+      padding: 1.1rem 1.25rem;
+      transition: box-shadow 0.2s;
+    }
+    .grant-card:hover { box-shadow: var(--shadow); }
+    .grant-title { font-size: 14px; font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
+    .grant-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grant-tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 3px;
+      font-weight: 400;
+    }
+    .gt-role   { background: #eaf0fa; color: #1a3a7a; }
+    .gt-agency { background: var(--gold-pale); color: #7a5a10; }
+    .gt-amount { background: #edf6f0; color: #1a5a30; }
+    .gt-dur    { background: var(--cream-mid); color: #4a5a7a; border: 1px solid var(--border-navy); }
+
+    /* ── PATENTS ── */
+    .patent-list { display: flex; flex-direction: column; gap: 14px; }
+    .patent-card {
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1.1rem 1.25rem;
+      transition: box-shadow 0.2s;
+    }
+    .patent-card:hover { box-shadow: var(--shadow); }
+    .patent-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+    .patent-meta  { font-size: 11px; color: #6b7a99; font-weight: 300; }
+    .patent-num   {
+      display: inline-block; font-size: 10px; font-weight: 500;
+      background: var(--gold-pale); color: #7a5a10;
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 3px;
+      padding: 2px 8px; margin-top: 6px; letter-spacing: 0.03em;
+    }
+
+    /* ── SCHOLARS ── */
+    .scholar-list { display: flex; flex-direction: column; gap: 10px; }
+    .scholar-item {
+      display: flex; align-items: start; gap: 12px;
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1rem 1.25rem;
+      transition: box-shadow 0.2s;
+    }
+    .scholar-item:hover { box-shadow: var(--shadow); }
+    .scholar-num {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--navy); color: var(--gold-light);
+      font-size: 11px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px; flex-shrink: 0;
+    }
+    .scholar-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .scholar-topic { font-size: 12px; color: #6b7a99; font-weight: 300; line-height: 1.5; }
+    .scholar-status {
+      display: inline-block; font-size: 10px; margin-top: 5px;
+      padding: 2px 8px; border-radius: 3px; font-weight: 500;
+    }
+    .s-ongoing   { background: #edf6f0; color: #1a5a30; }
+    .s-submitted { background: #eaf0fa; color: #1a3a7a; }
+
+    /* ── COLLABORATORS ── */
+    .collab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .collab-card {
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1rem 1.25rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .collab-card:hover { border-color: var(--border-gold); box-shadow: var(--shadow); }
+    .collab-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .collab-inst { font-size: 11px; color: #6b7a99; font-weight: 300; }
+
+    /* ── PROFILE LINKS ── */
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .profile-card {
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1.25rem;
+      text-decoration: none; color: inherit;
+      display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .profile-card:hover { border-color: var(--border-gold); box-shadow: var(--shadow); }
+    .profile-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .profile-name  { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .profile-url   { font-size: 10px; color: #6b7a99; font-weight: 300; word-break: break-all; }
+
+    /* ── PUBLICATIONS LIST ── */
+    .pub-list { display: flex; flex-direction: column; gap: 12px; counter-reset: pub-counter; }
+    .pub-item {
+      display: grid; grid-template-columns: 28px 1fr;
+      gap: 12px; align-items: start;
+      background: #fff; border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 1rem 1.25rem 1rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      counter-increment: pub-counter;
+    }
+    .pub-item:hover { border-color: var(--border-gold); box-shadow: var(--shadow); }
+    .pub-num {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: var(--navy); color: var(--gold-light);
+      font-size: 11px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .pub-body { display: flex; flex-direction: column; gap: 4px; }
+    .pub-authors { font-size: 12px; color: #6b7a99; font-weight: 300; line-height: 1.5; }
+    .pub-authors strong { color: var(--navy); font-weight: 500; }
+    .pub-title { font-size: 13px; font-weight: 500; color: var(--navy); line-height: 1.45; }
+    .pub-venue { font-size: 11px; color: #6b7a99; font-weight: 300; font-style: italic; }
+    .pub-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .pub-tag {
+      font-size: 10px; padding: 2px 8px; border-radius: 3px;
+      font-weight: 500; letter-spacing: 0.02em;
+    }
+    .pt-accepted { background: #edf6f0; color: #1a5a30; }
+    .pt-review   { background: #eaf0fa; color: #1a3a7a; }
+    .pt-arxiv    { background: var(--gold-pale); color: #7a5a10; border: 1px solid rgba(201,168,76,0.3); }
+    .pub-link {
+      font-size: 10px; color: var(--gold); text-decoration: none;
+      border-bottom: 0.5px solid rgba(201,168,76,0.35);
+      transition: color 0.2s; word-break: break-all;
+    }
+    .pub-link:hover { color: var(--gold-light); }
+
+    .pub-note {
+      font-size: 13px; color: var(--text-body); line-height: 1.8;
+      font-weight: 300; font-style: italic;
+      padding: 1.5rem; background: var(--cream-mid);
+      border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+      margin-bottom: 1.5rem;
+    }
+    .pub-note a {
+      color: var(--gold); text-decoration: none;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .pub-count {
+      font-size: 11px; color: #9badc8; font-weight: 400; margin-bottom: 1.25rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-left { font-size: 11px; color: var(--text-navy); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 11px; color: var(--text-navy);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    @media (max-width: 680px) {
+      .hero-inner  { grid-template-columns: 1fr; }
+      .badge-cluster { align-items: flex-start; }
+      .two-col     { grid-template-columns: 1fr; gap: 0; }
+      .qual-grid   { grid-template-columns: 1fr; }
+      .qual-item.full { grid-column: auto; }
+      footer       { flex-direction: column; gap: 1rem; text-align: center; }
+      nav          { padding: 0 1rem; }
+      .nav-links a, .nav-drop-btn { padding: 0 0.6rem; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="nav-brand" onclick="showPage('home')">Dr. Sanjay Kumar Mohanty</span>
+  <ul class="nav-links">
+    <li class="nav-item"><a href="#" onclick="showPage('home');return false;">Home</a></li>
+    <li class="nav-item">
+      <button class="nav-drop-btn">Publications ▾</button>
+      <div class="dropdown">
+        <a href="#" onclick="showPage('pub-wave');return false;">Water Wave Mechanics</a>
+        <a href="#" onclick="showPage('pub-bio');return false;">Mathematical Biology</a>
+        <a href="#" onclick="showPage('pub-photonics');return false;">Photonics</a>
+        <a href="#" onclick="showPage('pub-yearwise');return false;">Publications Yearwise</a>
+        <a href="#" onclick="showPage('pub-finance');return false;">Financial Mathematics</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="#" onclick="showPage('grants');return false;">Sponsored Projects</a></li>
+    <li class="nav-item"><a href="#" onclick="showPage('patents');return false;">Patents</a></li>
+    <li class="nav-item"><a href="#" onclick="showPage('scholars');return false;">People</a></li>
+    <li class="nav-item"><a href="#" onclick="showPage('collaborators');return false;">Collaborators</a></li>
+    <li class="nav-item"><a href="#" onclick="showPage('profiles');return false;">Website</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Applied Mathematics · Fluid Dynamics · Ocean Engineering</div>
+        <h1 class="hero-name">Sanjay Kumar<br><em>Mohanty</em></h1>
+        <p class="hero-title">
+          Assistant Professor, Department of Mathematics<br>
+          Vellore Institute of Technology (VIT), Vellore, India
+        </p>
+        <div class="contact-row">
+          <div class="contact-item">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M2 4l6 4 6-4M2 4h12v9H2V4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <a href="mailto:sanjaymath@gmail.com">sanjaymath@gmail.com</a>
+            <span style="color:#4a5e80">·</span>
+            <a href="mailto:sanjaykumar.mohanty@vit.ac.in">sanjaykumar.mohanty@vit.ac.in</a>
+          </div>
+          <div class="contact-item">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M13 10.5c-1.2 0-2.4-.2-3.5-.6a.5.5 0 0 0-.5.1L7 12a9.5 9.5 0 0 1-3-3l2-2a.5.5 0 0 0 .1-.5C5.7 5.4 5.5 4.2 5.5 3c0-.3-.2-.5-.5-.5H3A.5.5 0 0 0 2.5 3 10.5 10.5 0 0 0 13 13.5a.5.5 0 0 0 .5-.5V11a.5.5 0 0 0-.5-.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            +91-9938942839
+          </div>
+        </div>
+      </div>
+      <div class="badge-cluster">
+        <span class="badge b-gold">PhD · IIT Kharagpur 2014</span>
+        <span class="badge b-outline">CSIR-UGC JRF-NET 2009</span>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-label">Research Interests</div>
+      <div class="cards" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="card">
+          <div class="card-icon" style="background:#edf6f0">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 10c1.5-3 2.5-5 4-4s2 3 3.5 3 2.5-2 4.5-5" stroke="#1a6640" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-title">Wave Mechanics</div>
+          <div class="card-desc">
+            <a href="#" onclick="showPage('pub-wave');return false;" style="color:var(--gold);text-decoration:none;border-bottom:0.5px solid rgba(201,168,76,0.4);">Water Wave Mechanics</a>
+            &nbsp;&amp;&nbsp;
+            <a href="#" onclick="showPage('pub-photonics');return false;" style="color:var(--gold);text-decoration:none;border-bottom:0.5px solid rgba(201,168,76,0.4);">Optical Waves (Photonics)</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:#eaf0fa">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8c1-3 2-4 4-3s2 4 4 4 3-2 4-4" stroke="#1a3a7a" stroke-width="1.3" stroke-linecap="round"/><circle cx="5" cy="12" r="1.5" fill="#1a3a7a" opacity="0.4"/><circle cx="11" cy="4" r="1.5" fill="#1a3a7a" opacity="0.4"/></svg>
+          </div>
+          <div class="card-title">Stochastic Differential Equations</div>
+          <div class="card-desc">
+            <a href="#" onclick="showPage('pub-bio');return false;" style="color:var(--gold);text-decoration:none;border-bottom:0.5px solid rgba(201,168,76,0.4);">Mathematical Biology</a>
+            &nbsp;&amp;&nbsp;
+            <a href="#" onclick="showPage('pub-finance');return false;" style="color:var(--gold);text-decoration:none;border-bottom:0.5px solid rgba(201,168,76,0.4);">Financial Mathematics</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:#fdf5e0">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="10" width="3" height="4" rx="1" fill="#a07820"/><rect x="6.5" y="6" width="3" height="8" rx="1" fill="#c9a84c"/><rect x="11" y="2" width="3" height="12" rx="1" fill="#e8c97a"/></svg>
+          </div>
+          <div class="card-title">Financial Mathematics</div>
+          <div class="card-desc">
+            <a href="#" onclick="showPage('pub-finance');return false;" style="color:var(--gold);text-decoration:none;border-bottom:0.5px solid rgba(201,168,76,0.4);">Quantitative finance, portfolio management &amp; deep learning for financial systems</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div>
+          <div class="section-label">Academic Positions</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-year">Nov 2018 – Present</div>
+              <div><div class="tl-role">Assistant Professor</div><div class="tl-org">School of Advanced Sciences, VIT Vellore</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">May–Jun 2024</div>
+              <div><div class="tl-role">Visiting Researcher</div><div class="tl-org">University of Newcastle, Australia</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">Apr 2015 – Nov 2018</div>
+              <div><div class="tl-role">Assistant Professor</div><div class="tl-org">BITS International Centre, Muscat, Oman</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">Aug 2014</div>
+              <div><div class="tl-role">PhD Awarded</div><div class="tl-org">IIT Kharagpur</div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Editorial Roles</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-year">Jan 2026 – date</div>
+              <div><div class="tl-role">Editorial Board Member</div><div class="tl-org">International Journal of Mathematics and Mathematical Sciences, Wiley</div></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">Jul 2025 – date</div>
+              <div><div class="tl-role">Editorial Board Member</div><div class="tl-org">Scientific Reports, Nature Group</div></div>
+            </div>
+          </div>
+          <div class="section-label" style="margin-top:2rem">Qualifications</div>
+          <div class="qual-grid">
+            <div class="qual-item"><div class="qual-name">CSIR-UGC JRF-NET</div><div class="qual-detail">2009</div></div>
+
+            <div class="qual-item full"><div class="qual-name">MSc Mathematics</div><div class="qual-detail">Utkal University</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Peer Review Activity</div>
+      <p style="font-size:13px;color:#4a5e80;line-height:1.9;font-weight:300;max-width:680px">
+        Active reviewer for <em>Journal of Fluid Mechanics</em>, <em>IEEE Transactions on Instrumentation and Measurement</em>,
+        <em>IEEE Transactions on Artificial Intelligence</em>, <em>Wave Motion</em>, <em>Physics of Fluids</em>,
+        <em>Ocean Engineering</em>, <em>Applied Ocean Research</em>, <em>Applied Mathematical Modelling</em>,
+        and <em>Information Sciences</em>, among others.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: SPONSORED PROJECTS / GRANTS
+══════════════════════════════════════════ -->
+<div id="page-grants" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Research Funding</div>
+      <h2>Sponsored <em>Projects</em></h2>
+      <p>Externally funded research grants and collaborative projects</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Active &amp; Completed Grants</div>
+      <div class="grant-list">
+        <div class="grant-card">
+          <div class="grant-title">Time-dependent wave packet effect on very large floating structures</div>
+          <div class="grant-meta">
+            <span class="grant-tag gt-role">Principal Investigator</span>
+            <span class="grant-tag gt-agency">SERB, DST-CRG</span>
+            <span class="grant-tag gt-amount">₹21,08,803</span>
+            <span class="grant-tag gt-dur">Feb 2022 – May 2025</span>
+          </div>
+        </div>
+        <div class="grant-card">
+          <div class="grant-title">Establishment of DST-FIST Funded Advanced Computing Research Lab</div>
+          <div class="grant-meta">
+            <span class="grant-tag gt-role">Co-Principal Investigator</span>
+            <span class="grant-tag gt-agency">DST-FIST</span>
+            <span class="grant-tag gt-amount">₹2,71,00,000</span>
+            <span class="grant-tag gt-dur">Mar 2024 – May 2029</span>
+          </div>
+        </div>
+        <div class="grant-card">
+          <div class="grant-title">Integration of Breakwater and Wave Energy Devices in the Presence of Current</div>
+          <div class="grant-meta">
+            <span class="grant-tag gt-role">Principal Investigator</span>
+            <span class="grant-tag gt-agency">VIT International Grant</span>
+            <span class="grant-tag gt-amount">₹4,00,000</span>
+            <span class="grant-tag gt-dur">March 2024 – February 2026</span>
+          </div>
+        </div>
+        <div class="grant-card">
+          <div class="grant-title">Analytical, Numerical and Experimental study of Glioblastoma</div>
+          <div class="grant-meta">
+            <span class="grant-tag gt-role">Principal Investigator</span>
+            <span class="grant-tag gt-agency">SEED Grant, VIT Vellore</span>
+            <span class="grant-tag gt-amount">₹2,50,000</span>
+            <span class="grant-tag gt-dur">Apr 2022 – May 2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PATENTS
+══════════════════════════════════════════ -->
+<div id="page-patents" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Intellectual Property</div>
+      <h2><em>Patents</em></h2>
+      <p>Filed and published patent applications</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Published Patents</div>
+      <div class="patent-list">
+        <div class="patent-card">
+          <div class="patent-title">System for Automatically Managing and Optimising Return of an Asset Portfolio</div>
+          <div class="patent-meta">Sanjay Kumar Mohanty, Gouranga Mallick, Pradeep Kumar Das</div>
+          <div><span class="patent-num">App No: 202441033839 · Published 03-May-2024</span></div>
+        </div>
+        <div class="patent-card">
+          <div class="patent-title">System and Method for Detecting Acute Lymphoblastic Leukaemia (ALL) and Non-Acute Lymphoblastic (Non-ALL) in Real-Time</div>
+          <div class="patent-meta">Pradeep Kumar Das, Sanjay Kumar Mohanty, Chiranjivi Bharadwaj</div>
+          <div><span class="patent-num">App No: 20244103752,5 · Published 13-May-2024</span></div>
+        </div>
+        <div class="patent-card">
+          <div class="patent-title">A hybrid quantum classical framework and a method for forecasting stock prices</div>
+          <div class="patent-meta">Sanjay Kumar Mohanty, Bahadur Yadav</div>
+          <div><span class="patent-num">App No: 202541114225 · Published 5th December-2025</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PEOPLE / SCHOLARS
+══════════════════════════════════════════ -->
+<div id="page-scholars" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Research Group</div>
+      <h2>Current Research <em>Scholars</em></h2>
+      <p>PhD students under supervision</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">PhD Students</div>
+      <div class="scholar-list">
+        <div class="scholar-item">
+          <div class="scholar-num">1</div>
+          <div>
+            <div class="scholar-name">Mr. Salman Mohammed</div>
+            <div class="scholar-topic">Mathematical Modeling and Deep Learning Paradigm on Brain Tumor Prognosis and Diagnosis</div>
+            <span class="scholar-status s-submitted">Submitted August 2025</span>
+          </div>
+        </div>
+        <div class="scholar-item">
+          <div class="scholar-num">2</div>
+          <div>
+            <div class="scholar-name">Mr. Bahadur Yadav</div>
+            <div class="scholar-topic">Mathematical Modelling and Deep Learning methods for Portfolio Management</div>
+            <span class="scholar-status s-ongoing">Ongoing</span>
+          </div>
+        </div>
+        <div class="scholar-item">
+          <div class="scholar-num">3</div>
+          <div>
+            <div class="scholar-name">Mr. Gulzar Ali</div>
+            <div class="scholar-topic">Mathematical Methods in Photonic Space and Time Crystal · Co-guide: Dr. Chittaranjan Nayak</div>
+            <span class="scholar-status s-ongoing">Ongoing</span>
+          </div>
+        </div>
+        <div class="scholar-item">
+          <div class="scholar-num">4</div>
+          <div>
+            <div class="scholar-name">Ms. Riya Gupta</div>
+            <div class="scholar-topic">Research topic to be updated</div>
+            <span class="scholar-status s-ongoing">Ongoing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: COLLABORATORS
+══════════════════════════════════════════ -->
+<div id="page-collaborators" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Research Network</div>
+      <h2><em>Collaborators</em></h2>
+      <p>International and national research collaborators</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Research Collaborators</div>
+      <div class="collab-grid">
+        <div class="collab-card">
+          <div class="collab-name">Prof. Mike Meylan</div>
+          <div class="collab-inst">University of Newcastle, Australia</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Prof. D. Q. Lu</div>
+          <div class="collab-inst">Shanghai University</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Prof. S R Manam</div>
+          <div class="collab-inst">IIT Madras</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Prof. Swaroop Nandan Bora</div>
+          <div class="collab-inst">IIT Guwahati</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Dr. S C Martha</div>
+          <div class="collab-inst">IIT Roopar</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Dr. Smruti Ranjan Mohapatra</div>
+          <div class="collab-inst">VSSUT Burla</div>
+        </div>
+        <div class="collab-card">
+          <div class="collab-name">Dr. Pradeep Kumar Das</div>
+          <div class="collab-inst">NIT Warangal</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: RESEARCH PROFILE WEBSITES
+══════════════════════════════════════════ -->
+<div id="page-profiles" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Online Presence</div>
+      <h2>Research <em>Profiles</em></h2>
+      <p>Find my work on these academic platforms</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Academic Profile Links</div>
+      <div class="profile-grid">
+        <a class="profile-card" href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">
+          <div class="profile-icon" style="background:#eaf0fa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1a3a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="profile-name">Google Scholar</div>
+            <div class="profile-url">scholar.google.com</div>
+          </div>
+        </a>
+        <a class="profile-card" href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">
+          <div class="profile-icon" style="background:#edf6f0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1a5a30" stroke-width="1.5"/><path d="M8 12h8M12 8v8" stroke="#1a5a30" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="profile-name">ResearchGate</div>
+            <div class="profile-url">researchgate.net/profile/Sanjay-Mohanty-4</div>
+          </div>
+        </a>
+        <a class="profile-card" href="https://orcid.org/0000-0001-7095-2806" target="_blank">
+          <div class="profile-icon" style="background:#edf6f0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1a6640" stroke-width="1.5"/><path d="M9 8v8M12 8c2 0 4 1 4 4s-2 4-4 4h-3" stroke="#1a6640" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="profile-name">ORCID</div>
+            <div class="profile-url">0000-0001-7095-2806</div>
+          </div>
+        </a>
+        <a class="profile-card" href="https://www.scopus.com/authid/detail.uri?authorId=57207622468" target="_blank">
+          <div class="profile-icon" style="background:#fdf5e0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#a07820" stroke-width="1.5"/><path d="M7 12h10M7 8h6M7 16h8" stroke="#a07820" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="profile-name">Scopus</div>
+            <div class="profile-url">Author ID: 57207622468</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: WATER WAVE MECHANICS
+══════════════════════════════════════════ -->
+<div id="page-pub-wave" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Publications</div>
+      <h2>Water Wave <em>Mechanics</em></h2>
+      <p>Water wave theory, coastal engineering and offshore structure interaction</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Journal Articles</div>
+      <div class="pub-count">17 publications · Full list on <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank" style="color:var(--gold)">Google Scholar</a></div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">1</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, Mike Meylan, <strong>Mohanty Sanjay Kumar</strong></div>
+            <div class="pub-title">Analysis of a Moored Floating Piezoelectric WEC in the Presence of a Wall</div>
+            <div class="pub-venue">European Journal of Fluid Mechanics B</div>
+            <div class="pub-tags"><span class="pub-tag pt-accepted">Accepted Oct 2025</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">2</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, Srinivasa Rao Manam, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Wave resonances and the time-dependent capillary gravity wave motion.</div>
+            <div class="pub-venue">Wave Motion 131 (2024): 103412</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">3</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, <strong>Mohanty Sanjay Kumar</strong>, Trivedi Kshyama, Koley Santanu</div>
+            <div class="pub-title">Oblique wave scattering by porous structures in the presence of current.</div>
+            <div class="pub-venue">Engineering Analysis with Boundary Elements 167 (2024): 105885</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">4</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Bragg resonance due to an undulated elastic bottom in the presence of current.</div>
+            <div class="pub-venue">The European Physical Journal Special Topics (2024): 1–10</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">5</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, Ramnarayan Mondal, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Wave trapping by porous breakwater near a wall under the influence of ocean current.</div>
+            <div class="pub-venue">Ocean Engineering 303 (2024): 117820</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">6</div>
+          <div class="pub-body">
+            <div class="pub-authors">Khuntia, Sagarika, Smrutiranjan Mohapatra, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Bragg scattering by an irregular versatile seabed in the presence of current.</div>
+            <div class="pub-venue">Journal of Fluids and Structures 125 (2024): 104059</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">7</div>
+          <div class="pub-body">
+            <div class="pub-authors">Muniyappan, M., and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">The role of blocking dynamics and current on wave scattering due to finite floating elastic plate.</div>
+            <div class="pub-venue">Ocean Engineering 282 (2023): 114985</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">8</div>
+          <div class="pub-body">
+            <div class="pub-authors">Muniyappan, M., Rajesh Ranjan Dora, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Wave resonances in the presence of current and the frequency and time-domain interconnection.</div>
+            <div class="pub-venue">Wave Motion 119 (2023): 103128</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">9</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, R., Saha, Sunanda, <strong>Mohanty Sanjay Kumar</strong>, Lu D. Q.</div>
+            <div class="pub-title">Wave resonances and hydroelastic wave motion.</div>
+            <div class="pub-venue">Proceedings of the Royal Society A 479.2272 (2023): 20230105</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">10</div>
+          <div class="pub-body">
+            <div class="pub-authors">Saha, Sunanda, <strong>Sanjay Kumar Mohanty</strong>, and Swaroop Nandan Bora</div>
+            <div class="pub-title">Flexural gravity wave resonance in the presence of current.</div>
+            <div class="pub-venue">Journal of Waterway, Port, Coastal, and Ocean Engineering 148.3 (2022): 04022003</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">11</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Time-dependent wave motion with undulated bottom.</div>
+            <div class="pub-venue">Acta Mechanica 232.1 (2021): 283–303</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">12</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong>, and Manjari Sidharth</div>
+            <div class="pub-title">Time dependent wave motion in a permeable bed.</div>
+            <div class="pub-venue">Meccanica 55.7 (2020): 1481–1497</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">13</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Transient axi-symmetric disturbances in two-layer fluid.</div>
+            <div class="pub-venue">International Journal of Applied and Computational Mathematics 5.5 (2019): 125</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">14</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Transient flexural gravity waves in two-layer fluid.</div>
+            <div class="pub-venue">Meccanica 54.3 (2019): 491–504</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">15</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, S. K.</strong>, J. Bhattacharjee, and T. Sahoo</div>
+            <div class="pub-title">Time-dependent capillary-gravity waves in the presence of current.</div>
+            <div class="pub-venue">Acta Mechanica 226.2 (2015): 311–330</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">16</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, S. K.</strong>, R. Mondal, and T. Sahoo</div>
+            <div class="pub-title">Time dependent flexural gravity waves in the presence of current.</div>
+            <div class="pub-venue">Journal of Fluids and Structures 45 (2014): 28–49</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">17</div>
+          <div class="pub-body">
+            <div class="pub-authors">Mondal, R., <strong>S. K. Mohanty</strong>, and T. Sahoo</div>
+            <div class="pub-title">Expansion formulae for wave structure interaction problems in three dimensions.</div>
+            <div class="pub-venue">IMA Journal of Applied Mathematics 78.2 (2013): 181–205</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: MATHEMATICAL BIOLOGY
+══════════════════════════════════════════ -->
+<div id="page-pub-bio" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Publications</div>
+      <h2>Mathematical <em>Biology</em></h2>
+      <p>Mathematical biology, biomedical modelling and deep learning for disease prediction</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Journal Articles</div>
+      <div class="pub-count">6 publications</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">1</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Data-driven neural differential equation model and stochastic dynamics for glioma prediction.</div>
+            <div class="pub-venue">IEEE Access 13 (2025): 145211</div>
+            <a class="pub-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11124840" target="_blank">ieeexplore.ieee.org</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">2</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed, Pradeep Kumar Das, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">DFSNet: A Deep Learning-based Few-Shot Network with Mask Embedding Modelling for Brain Tumor Classification.</div>
+            <div class="pub-venue">Under Review 2025</div>
+            <div class="pub-tags"><span class="pub-tag pt-review">Under Review</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">3</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed, Pradeep Kumar Das, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">A Systematic Review on Recent Advancements in Deep Learning and Mathematical Modeling for Efficient Detection of Glioblastoma.</div>
+            <div class="pub-venue">IEEE Transactions on Instrumentation and Measurement (2024)</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">4</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed, Pradeep Kumar Das, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">An Integrated Framework for Infectious Disease Control Using Mathematical Modelling and Deep Learning.</div>
+            <div class="pub-venue">IEEE Open Journal of Engineering in Medicine and Biology (2024)</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">5</div>
+          <div class="pub-body">
+            <div class="pub-authors">Mohammed Salman, Prativa Sahoo, Anushaya Mohapatra, <strong>Sanjay Kumar Mohanty</strong>, Libin Rong</div>
+            <div class="pub-title">An infectious disease epidemic model with migration and stochastic transmission in deterministic and stochastic environments.</div>
+            <div class="pub-venue">Healthcare Analytics 5 (2024): 100337</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">6</div>
+          <div class="pub-body">
+            <div class="pub-authors">Mohammed Salman, <strong>Sanjay Kumar Mohanty</strong>, Chittaranjan Nayak, Sachin Kumar</div>
+            <div class="pub-title">The role of delay in vaccination rate on Covid-19.</div>
+            <div class="pub-venue">Heliyon 9.10 (2023)</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PHOTONICS
+══════════════════════════════════════════ -->
+<div id="page-pub-photonics" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Publications</div>
+      <h2><em>Photonics</em></h2>
+      <p>Topological photonic crystals, terahertz absorbers and hyperbolic metamaterials</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Journal Articles</div>
+      <div class="pub-count">5 publications</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">1</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Mode Sensitive Topological Interface State Dual-Mode Absorber in Hyperbolic Metamaterials Based One-Dimensional Photonic Crystals with Graphene and Gold Layers.</div>
+            <div class="pub-venue">IEEE Transactions on Nanotechnology</div>
+            <div class="pub-tags"><span class="pub-tag pt-accepted">In Press</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">2</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Dual-Band Angle-Independent Terahertz Absorption via Coupled Modes in Hyperbolic-Metamaterial-Based Photonic Crystals Integrating Graphene and Gold Layers.</div>
+            <div class="pub-venue">Physica Status Solidi (RRL) – Rapid Research Letters (2025)</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">3</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Angle-independent terahertz absorption based on topological interface states in a graphene-embedded 1-D photonic heterostructure containing hyperbolic metamaterials.</div>
+            <div class="pub-venue">Physica Status Solidi (RRL) – Rapid Research Letters (2025)</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">4</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Magnetically tunable angle-insensitive multimode absorption in graphene embedded topological photonic heterostructures.</div>
+            <div class="pub-venue">Physica B: Condensed Matter (2025): 417157</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">5</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Complete terahertz absorber: coupled topological like structure, spaced graphene and magneto-optic effect.</div>
+            <div class="pub-venue">Applied Physics Express 17.5 (2024): 052005</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PUBLICATIONS YEARWISE
+══════════════════════════════════════════ -->
+<div id="page-pub-yearwise" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Publications</div>
+      <h2>Publications <em>Yearwise</em></h2>
+      <p>Complete list of publications sorted by year · 27 articles</p>
+    </div>
+  </div>
+  <main>
+
+    <!-- 2025 -->
+    <section>
+      <div class="section-label">2025</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">1</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan, Mike Meylan, <strong>Mohanty Sanjay Kumar</strong></div>
+            <div class="pub-title">Analysis of a Moored Floating Piezoelectric WEC in the Presence of a Wall.</div>
+            <div class="pub-venue">European Journal of Fluid Mechanics B</div>
+            <div class="pub-tags"><span class="pub-tag pt-accepted">Accepted Oct 2025</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">2</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, G., <strong>Mohanty, S.K.</strong>, and Nayak, C.</div>
+            <div class="pub-title">Magnetically tunable angle-insensitive multimode absorption in graphene embedded topological photonic heterostructures.</div>
+            <div class="pub-venue">Physica B: Condensed Matter, Vol. 707, pp. 417157</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">3</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed, and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Data-driven neural differential equation model and stochastic dynamics for glioma prediction.</div>
+            <div class="pub-venue">IEEE Access, Vol. 13, pp. 145211–145222, August 2025 · DOI: 10.1109/ACCESS.2025.3598932</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">4</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Dual-Band Angle-Independent Terahertz Absorption via Coupled Modes in Hyperbolic-Metamaterial-Based Photonic Crystals Integrating Graphene and Gold Layers.</div>
+            <div class="pub-venue">Physica Status Solidi (RRL) – Rapid Research Letters, 2025</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">5</div>
+          <div class="pub-body">
+            <div class="pub-authors">Ali, Gulzar, <strong>Mohanty, Sanjay Kumar</strong>, and Chittaranjan Nayak</div>
+            <div class="pub-title">Angle-independent terahertz absorption based on topological interface states in a graphene-embedded 1-D photonic heterostructure containing hyperbolic metamaterials.</div>
+            <div class="pub-venue">Physica Status Solidi (RRL) – Rapid Research Letters, 2025</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2024 -->
+    <section>
+      <div class="section-label">2024</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">6</div>
+          <div class="pub-body">
+            <div class="pub-authors">Khuntia, Sagarika; Mohapatra, Smrutiranjan; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Bragg scattering by an irregular, versatile seabed in the presence of current.</div>
+            <div class="pub-venue">Journal of Fluids and Structures, Vol. 125, pp. 104059. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">7</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan; Mondal, Ramnarayan; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Wave trapping by porous breakwater near a wall under the influence of ocean current.</div>
+            <div class="pub-venue">Ocean Engineering, Vol. 303, pp. 117820. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">8</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan; Trivedi, Kshma; <strong>Mohanty, Sanjay Kumar</strong>; Koley, Santanu</div>
+            <div class="pub-title">Oblique wave scattering by porous structures in the presence of current.</div>
+            <div class="pub-venue">Engineering Analysis with Boundary Elements, Vol. 167, pp. 105885. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">9</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Bragg resonance due to an undulated elastic bottom in the presence of current.</div>
+            <div class="pub-venue">The European Physical Journal Special Topics, pp. 1–10. Springer.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">10</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman Mohammed; Pradeep Kumar Das; <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">A Systematic Review on Recent Advancements in Deep Learning and Mathematical Modelling for Efficient Detection of Glioblastoma.</div>
+            <div class="pub-venue">IEEE Transactions on Instrumentation and Measurement, Vol. 73, pp. 2533134. IEEE.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">11</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, Rajesh Ranjan; Manam, Srinivasa Rao; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Wave resonances and the time-dependent capillary gravity wave motion.</div>
+            <div class="pub-venue">Wave Motion, Vol. 131, pp. 103412. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">12</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed; Sahoo, Prativa; Mohapatra, Anushaya; <strong>Mohanty, Sanjay Kumar</strong>; Rong, Libin</div>
+            <div class="pub-title">An infectious disease epidemic model with migration and stochastic transmission in deterministic and stochastic environments.</div>
+            <div class="pub-venue">Healthcare Analytics, Vol. 5, pp. 100337. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">13</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed; Das, Pradeep Kumar; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">An Integrated Framework for Infectious Disease Control Using Mathematical Modelling and Deep Learning.</div>
+            <div class="pub-venue">IEEE Open Journal of Engineering in Medicine and Biology, Vol. 6, pp. 41–53. IEEE.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">14</div>
+          <div class="pub-body">
+            <div class="pub-authors">Aggarwal, A.; <strong>Mohanty, S.K.</strong>; Martha, S.C.</div>
+            <div class="pub-title">Bragg resonance in a two-layer fluid with the inclusion of current and tension at both surface and interface.</div>
+            <div class="pub-venue">Archive of Applied Mechanics, Vol. 95, pp. 26. Springer.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2023 -->
+    <section>
+      <div class="section-label">2023</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">15</div>
+          <div class="pub-body">
+            <div class="pub-authors">Muniyappan, M.; Dora, Rajesh Ranjan; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Wave resonances in the presence of current and the frequency and time-domain interconnection.</div>
+            <div class="pub-venue">Wave Motion, Vol. 119, pp. 103128. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">16</div>
+          <div class="pub-body">
+            <div class="pub-authors">Dora, R.; Saha, S.; Lu, D.Q.; <strong>Mohanty, S.K.</strong></div>
+            <div class="pub-title">Wave resonances and hydroelastic wave motion.</div>
+            <div class="pub-venue">Proceedings of the Royal Society A, Vol. 479, No. 2272, pp. 20230105. The Royal Society.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">17</div>
+          <div class="pub-body">
+            <div class="pub-authors">Muniyappan, M.; <strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">The role of blocking dynamics and current on wave scattering due to finite floating elastic plate.</div>
+            <div class="pub-venue">Ocean Engineering, Vol. 282, pp. 114985. Elsevier.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">18</div>
+          <div class="pub-body">
+            <div class="pub-authors">Salman, Mohammed; <strong>Mohanty, Sanjay Kumar</strong>; Nayak, Chittaranjan; Kumar, Sachin</div>
+            <div class="pub-title">The role of delay in vaccination rate on Covid-19.</div>
+            <div class="pub-venue">Heliyon, Vol. 9, No. 10. Elsevier.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2022 -->
+    <section>
+      <div class="section-label">2022</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">19</div>
+          <div class="pub-body">
+            <div class="pub-authors">Saha, Sunanda; <strong>Mohanty, Sanjay Kumar</strong>; Bora, Swaroop Nandan</div>
+            <div class="pub-title">Flexural gravity wave resonance in the presence of current.</div>
+            <div class="pub-venue">Journal of Waterway, Port, Coastal, and Ocean Engineering, Vol. 148, No. 3, pp. 04022003. ASCE.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">20</div>
+          <div class="pub-body">
+            <div class="pub-authors">Muniyappan, M.; <strong>Mohanty, S.K.</strong></div>
+            <div class="pub-title">Nonlinear Equation for Wave Motion with Undulated Bottom.</div>
+            <div class="pub-venue">Recent Advances in Applied Mathematics and Applications to the Dynamics of Fluid Flows: 5th International Conference on Applications of Fluid Dynamics (ICAFD) 2020, pp. 177–184. Springer Nature Singapore. <em>(Book Chapter)</em></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2021 -->
+    <section>
+      <div class="section-label">2021</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">21</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Time-dependent wave motion with undulated bottom.</div>
+            <div class="pub-venue">Acta Mechanica, Vol. 232, No. 1, pp. 283–303. Springer.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2020 -->
+    <section>
+      <div class="section-label">2020</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">22</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong>; Sidharth, Manjari</div>
+            <div class="pub-title">Time dependent wave motion in a permeable bed.</div>
+            <div class="pub-venue">Meccanica, Vol. 55, No. 7, pp. 1481–1497. Springer.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2019 -->
+    <section>
+      <div class="section-label">2019</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">23</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Transient flexural gravity waves in two-layer fluid.</div>
+            <div class="pub-venue">Meccanica, Vol. 54, No. 3, pp. 491–504. Springer.</div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">24</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, Sanjay Kumar</strong></div>
+            <div class="pub-title">Transient axi-symmetric disturbances in two-layer fluid.</div>
+            <div class="pub-venue">International Journal of Applied and Computational Mathematics, Vol. 5, No. 5, pp. 125. Springer.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2015 -->
+    <section>
+      <div class="section-label">2015</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">25</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, S.K.</strong>; Bhattacharjee, J.; Sahoo, T.</div>
+            <div class="pub-title">Time-dependent capillary-gravity waves in the presence of current.</div>
+            <div class="pub-venue">Acta Mechanica, Vol. 226, No. 2, pp. 311–330. Springer.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2014 -->
+    <section>
+      <div class="section-label">2014</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">26</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Mohanty, S.K.</strong>; Mondal, R.; Sahoo, T.</div>
+            <div class="pub-title">Time dependent flexural gravity waves in the presence of current.</div>
+            <div class="pub-venue">Journal of Fluids and Structures, Vol. 45, pp. 28–49. Elsevier.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2013 -->
+    <section>
+      <div class="section-label">2013</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">27</div>
+          <div class="pub-body">
+            <div class="pub-authors">Mondal, R.; <strong>Mohanty, S.K.</strong>; Sahoo, T.</div>
+            <div class="pub-title">Expansion formulae for wave structure interaction problems in three dimensions.</div>
+            <div class="pub-venue">The IMA Journal of Applied Mathematics, Vol. 78, No. 2, pp. 181–205. Oxford University Press.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: FINANCIAL MATHEMATICS
+══════════════════════════════════════════ -->
+<div id="page-pub-finance" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow">Publications</div>
+      <h2>Financial <em>Mathematics</em></h2>
+      <p>Quantitative finance, portfolio management and deep learning for financial systems</p>
+    </div>
+  </div>
+  <main>
+    <section>
+      <div class="section-label">Journal Articles &amp; Preprints</div>
+      <div class="pub-count">6 publications</div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">1</div>
+          <div class="pub-body">
+            <div class="pub-authors">Bahadur Yadav and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Encoder Decoder Generative Adversarial Network Model for Stock Market Prediction.</div>
+            <div class="pub-tags"><span class="pub-tag pt-arxiv">Preprint</span></div>
+            <a class="pub-link" href="https://arxiv.org/pdf/2510.10617" target="_blank">arxiv.org/pdf/2510.10617</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">2</div>
+          <div class="pub-body">
+            <div class="pub-authors">Bahadur Yadav and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Hybrid Ridgelet Deep Neural Networks for Data-Driven Arbitrage Strategies.</div>
+            <div class="pub-venue">Proceedings of Royal Society A</div>
+            <div class="pub-tags"><span class="pub-tag pt-accepted">Accepted</span></div>
+            <a class="pub-link" href="https://arxiv.org/pdf/2510.10599" target="_blank">arxiv.org/pdf/2510.10599</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">3</div>
+          <div class="pub-body">
+            <div class="pub-authors">Bahadur Yadav and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Quantum Classical Ridgelet Neural Network For Time Series Model.</div>
+            <div class="pub-tags"><span class="pub-tag pt-arxiv">Preprint</span></div>
+            <a class="pub-link" href="https://doi.org/10.48550/arXiv.2601.03654" target="_blank">doi.org/10.48550/arXiv.2601.03654</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">4</div>
+          <div class="pub-body">
+            <div class="pub-authors">Bahadur Yadav and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Physics Informed Neural Networks and the Future of Portfolio Management.</div>
+            <div class="pub-tags"><span class="pub-tag pt-arxiv">Preprint</span></div>
+            <a class="pub-link" href="https://doi.org/10.48550/arXiv.2604.27610" target="_blank">doi.org/10.48550/arXiv.2604.27610</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">5</div>
+          <div class="pub-body">
+            <div class="pub-authors">Bahadur Yadav, Mahaprasad Mohanty, Ratikanta Behera and <strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">A hybrid wavelet-based physics-informed neural network for portfolio management.</div>
+            <div class="pub-tags"><span class="pub-tag pt-arxiv">Preprint</span></div>
+            <a class="pub-link" href="https://arxiv.org/abs/2603.21834" target="_blank">arXiv:2603.21834</a>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">6</div>
+          <div class="pub-body">
+            <div class="pub-authors"><strong>Sanjay Kumar Mohanty</strong></div>
+            <div class="pub-title">Explainable Artificial Intelligence for Financial Integral Equations: A Fixed-Point Neural Operator Approach.</div>
+            <div class="pub-tags"><span class="pub-tag pt-arxiv">Preprint</span></div>
+            <a class="pub-link" href="https://doi.org/10.48550/arXiv.2604.27127" target="_blank">doi.org/10.48550/arXiv.2604.27127</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-left">Vellore Institute of Technology · Vellore, India</div>
+    <div class="footer-links">
+      <a href="https://scholar.google.com/citations?user=tfFkx3IAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Sanjay-Mohanty-4?ev=hdr_xprf" target="_blank">ResearchGate</a>
+      <a href="https://orcid.org/0000-0001-7095-2806" target="_blank">ORCID</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  // Style pub-tab buttons consistently
+  document.querySelectorAll('.pub-tab').forEach(btn => {
+    btn.style.cssText = 'padding:6px 16px;border-radius:4px;font-size:12px;font-weight:500;border:1px solid rgba(15,30,60,0.12);background:#fff;cursor:pointer;color:#0f1e3c;font-family:DM Sans,sans-serif;transition:all 0.2s';
+    btn.addEventListener('mouseenter', () => { btn.style.background='#0f1e3c'; btn.style.color='#e8c97a'; });
+    btn.addEventListener('mouseleave', () => { btn.style.background='#fff'; btn.style.color='#0f1e3c'; });
+  });
+</script>
+
+</body>
+</html>
